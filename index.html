@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>LongstayAutoMaker | PT Terminal Petikemas Surabaya</title>
+
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&family=Source+Serif+Four:wght@400&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Symbols (Icons) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- Plotly.js for interactive analytics -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+    <!-- SheetJS for Client-Side Excel Exports -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#ffb877",
+                        "primary-fixed-dim": "#98cbff",
+                        "background": "#fcf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#9bcbff",
+                        "surface-container": "#f0eded",
+                        "secondary": "#00629f",
+                        "inverse-surface": "#313030",
+                        "surface-dim": "#dcd9d9",
+                        "primary-container": "#0a7bc0",
+                        "secondary-fixed": "#d0e4ff",
+                        "on-secondary-fixed": "#001d34",
+                        "surface": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "tertiary": "#8c4e00",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001d33",
+                        "primary-fixed": "#cfe5ff",
+                        "outline": "#707882",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#63b3fe",
+                        "outline-variant": "#c0c7d2",
+                        "tertiary-fixed": "#ffdcc1",
+                        "primary": "#00619a",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "tertiary-container": "#af6300",
+                        "on-background": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#404750",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-tertiary-fixed": "#2e1600",
+                        "on-primary-container": "#ffffff",
+                        "surface-tint": "#00639c",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-container": "#ffffff",
+                        "on-secondary-fixed-variant": "#004a79",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-primary": "#98cbff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-primary-fixed-variant": "#004a77",
+                        "on-secondary-container": "#004471",
+                        "on-error-container": "#93000a",
+                        "brand-warning": "#f89c3f",
+                        "brand-focus": "#0475bc"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "base": "8px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "title-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "doc-preview": ["Source Serif Four"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "brand-title": ["Poppins", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "doc-preview": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s;
+        }
+
+        .login-card {
+            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.12);
+            border: 1px solid #e2e8f0;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .timeline-line {
+            background: linear-gradient(90deg, #0a7bc0 0%, #f89c3f 100%);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #0a7bc0;
+        }
+
+        .toast {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Active nav indicator */
+        .nav-link.active {
+            color: #00619a;
+            font-weight: 700;
+            border-bottom: 3px solid #f89c3f;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-between">
+
+    <!-- Global Header -->
+    <header id="globalHeader"
+        class="hidden bg-surface-container-lowest flex justify-between items-center w-full px-margin-desktop h-16 border-b border-outline-variant fixed top-0 z-50 shadow-md">
+        <div class="flex items-center gap-4">
+            <img alt="Pelindo TPS Surabaya Logo" class="h-[40px] w-auto object-contain"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrrRQAIZRyH8sqMiMRU_ZRFHogkvUuRlyXyF762FIRFpGJ-UFo2JsIgLTj0hLz8RJw4p93zJBKx5xux0jci05Uu2Vp08e-iRluFDtmID0lWpVP2eHWQVWmwaGoYCYG7wqK-_VQlhji2GOy3fCPulwMrKgi33aeVEG-YkK73TZKC17hvbomvbdPopnzy635xzIIOUIlpRE6Z7KwGt1rHQqV_nV1GEqRQ8qNXjZ-4D6o4df9tiM5zJgMPLqBVcVbw5orwLo9NgDGRvY">
+            <span class="font-brand-title text-xl text-primary font-bold hidden sm:inline">LongstayAutoMaker</span>
+        </div>
+        <nav class="flex items-center gap-8 h-full">
+            <a id="navHome"
+                class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-all pb-1 h-full flex items-center"
+                href="#/home">Home</a>
+            <a id="navSuratMaker"
+                class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-all pb-1 h-full flex items-center"
+                href="#/surat-maker">Surat Maker</a>
+            <a id="navDashboard"
+                class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-all pb-1 h-full flex items-center"
+                href="#/dashboard">Monitoring</a>
+        </nav>
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4">
+                <span
+                    class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+                <span
+                    class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+            </div>
+            <div class="flex items-center gap-base border-l pl-gutter border-outline-variant">
+                <img alt="Avatar" class="w-8 h-8 rounded-full bg-primary/20"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2NFiP5uENWC_URBU8uZ1NV_FZ1R1_4XOSRn7OSXfRX1JljCwc4TrrbFW-47rHnRIpT_m6Y5u0xk1YcZvK6NT78PJeK5RVM3FvnD1M6L6_X61cy8pSZWCuP3w0OxrEYpkt6UEvzrojMb3Dyi_bD7IF8A_KBNut6mjgE3ILIXfyCZAUwl0NQVeJKYY9zNY0kvUB9DXvJMFgSaTE40DKtPIQrlbwMI_DiBsjMWJxHWYMxlXhgx41lARmkAyUDgbCsypFbDnnjHbyptw">
+                <span class="font-label-caps text-label-caps hidden md:inline text-on-surface-variant"
+                    id="userDisplayName">ADMIN</span>
+            </div>
+            <button onclick="handleLogout()"
+                class="bg-primary hover:bg-brand-warning text-on-primary px-4 py-2 rounded-lg font-title-sm text-sm cursor-pointer transition-all active:scale-95">Logout</button>
+        </div>
+    </header>
+
+    <!-- Content Views Container -->
+    <div class="flex-grow w-full">
+
+        <!-- VIEW: LOGIN -->
+        <section id="viewLogin" class="hidden min-h-screen w-full flex items-center justify-center p-4"
+            style="background: linear-gradient(135deg, #0a7bc0 0%, #0475bc 100%);">
+            <main class="w-full max-w-[440px] animate-in fade-in zoom-in duration-500 my-auto">
+                <div class="login-card bg-surface-container-lowest rounded-xl p-8 md:p-10 flex flex-col items-center">
+                    <!-- Brand Identity -->
+                    <div class="mb-8 text-center">
+                        <img alt="Pelindo Terminal Petikemas TPS Surabaya" class="w-[180px] h-auto mx-auto mb-6"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrrRQAIZRyH8sqMiMRU_ZRFHogkvUuRlyXyF762FIRFpGJ-UFo2JsIgLTj0hLz8RJw4p93zJBKx5xux0jci05Uu2Vp08e-iRluFDtmID0lWpVP2eHWQVWmwaGoYCYG7wqK-_VQlhji2GOy3fCPulwMrKgi33aeVEG-YkK73TZKC17hvbomvbdPopnzy635xzIIOUIlpRE6Z7KwGt1rHQqV_nV1GEqRQ8qNXjZ-4D6o4df9tiM5zJgMPLqBVcVbw5orwLo9NgDGRvY">
+                        <h1 class="font-brand-title text-display-lg text-primary mb-1">LongstayAutoMaker</h1>
+                        <p class="font-label-caps text-on-surface-variant tracking-wider">PT Terminal Petikemas Surabaya
+                        </p>
+                    </div>
+                    <!-- Login Form -->
+                    <form class="w-full space-y-5" id="loginForm" onsubmit="submitLogin(event)">
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-on-surface-variant block" for="username">Username</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+                                <input
+                                    class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-brand-focus transition-all"
+                                    id="username" name="username" placeholder="Enter your username" required
+                                    type="text">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-on-surface-variant block" for="password">Password</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+                                <input
+                                    class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-brand-focus transition-all"
+                                    id="password" name="password" placeholder="Enter your password" required
+                                    type="password">
+                                <button
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors focus:outline-none"
+                                    id="passwordToggle" onclick="togglePassword()" type="button">
+                                    <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hidden text-error font-body-md text-[12px] flex items-center gap-1"
+                            id="errorMessage">
+                            <span class="material-symbols-outlined text-[14px]">error</span>
+                            <span id="errorText">Invalid credentials. Please check your username and password.</span>
+                        </div>
+                        <div class="pt-2">
+                            <button
+                                class="w-full bg-primary-container text-on-primary-container font-title-sm py-3.5 rounded-lg hover:bg-brand-warning transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-2"
+                                type="submit" id="loginBtn">
+                                Login
+                                <span class="material-symbols-outlined">login</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
+                                    type="checkbox">
+                                <span
+                                    class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Remember
+                                    me</span>
+                            </label>
+                            <a class="font-body-md text-primary hover:underline" href="#">Forgot password?</a>
+                        </div>
+                    </form>
+                </div>
+                <!-- Footer -->
+                <footer class="mt-8 text-center text-white/80 space-y-2">
+                    <p class="font-label-caps">© 2026 PT Terminal Petikemas Surabaya. All rights reserved.</p>
+                </footer>
+            </main>
+            <!-- Visual Polish: Background Particles -->
+            <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+                <div
+                    class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary-container/20 rounded-full blur-[120px]">
+                </div>
+                <div
+                    class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-fixed-dim/10 rounded-full blur-[150px]">
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: HOME -->
+        <section id="viewHome" class="hidden pt-16 animate-in fade-in duration-300">
+            <!-- Hero Section -->
+            <section
+                class="px-margin-desktop py-12 md:py-20 bg-gradient-to-br from-white to-surface-container-low border-b border-outline-variant">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="flex-1 space-y-6">
+                        <h1 class="font-display-lg text-[36px] leading-tight text-primary-container font-bold">
+                            Surat Peringatan Longstay
+                        </h1>
+                        <h2 class="font-headline-md text-[28px] text-tertiary-container font-semibold">
+                            Automated Maker
+                        </h2>
+                        <p class="text-on-surface-variant font-body-md max-w-lg">
+                            Menyederhanakan operasional terminal melalui otomatisasi pembuatan dokumen untuk kontainer
+                            longstay. Memantau, menerbitkan, dan melacak Surat Peringatan (SP) I hingga SP III secara
+                            cepat dan efisien.
+                        </p>
+                        <a href="#/surat-maker"
+                            class="inline-flex bg-tertiary-container hover:bg-tertiary text-white px-8 py-3 rounded-lg font-bold items-center gap-base transition-transform active:scale-95 shadow-md">
+                            Buat Surat Peringatan Sekarang <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="flex-1 relative">
+                        <div
+                            class="aspect-video bg-surface rounded-xl border border-outline-variant shadow-xl overflow-hidden group">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                alt="Shipping terminal"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7gjhN8c4Rcn_nqMbnmpqefwxL6U2ZKQdBQdvOH5HNUqXW26tZqY5rYYLjI1NvUGjAgRfXbDXXWyG-AyefFIF8mdGkFI_qTgVE7Fs3CHH2yTulxEvx3QbwiiUpkscxSfZcJeAPmn5M5AMBeJdUyid8r7RhtOMX3PoNHYg56PYfw-VKQHoWet8hHK7vOzDkb0Q6uMwJKL4wxBOoOyu3cV1MLDqkJqeG8bjZ415pslQleRlVcT45EzFEZH9w641rWan5MjuCDKhquCs">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section class="px-margin-desktop py-16 bg-white overflow-hidden">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h3 class="font-headline-md text-headline-md text-primary-container mb-2">Alur Kerja Pengiriman
+                            SP</h3>
+                        <div class="h-1 w-24 bg-tertiary-container mx-auto rounded-full"></div>
+                    </div>
+                    <div class="relative py-12 custom-scrollbar overflow-x-auto z-10">
+                        <!-- Horizontal Line -->
+                        <div class="absolute top-1/2 left-0 w-full h-1 timeline-line -translate-y-1/2 opacity-30"
+                            style="z-index: -1;"></div>
+                        <div class="flex justify-between items-center gap-4 min-w-[900px] px-8">
+                            <!-- Node 1 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    1</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-primary block">SP I — LOP</span>
+                                </div>
+                            </div>
+                            <!-- Node 2 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary-container/80 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    2</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-primary block">SP I —
+                                        Consignee</span>
+                                </div>
+                            </div>
+                            <!-- Node 3 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-tertiary-container text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    3</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-tertiary block">SP II — LOP</span>
+                                </div>
+                            </div>
+                            <!-- Node 4 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-tertiary-container/80 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    4</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-tertiary block">SP II —
+                                        Consignee</span>
+                                </div>
+                            </div>
+                            <!-- Node 5 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-error text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    5</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-error block">SP III — LOP</span>
+                                </div>
+                            </div>
+                            <!-- Node 6 -->
+                            <div class="flex flex-col items-center gap-4 group relative">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-error/80 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 z-10 font-bold">
+                                    6</div>
+                                <div
+                                    class="bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant shadow-sm text-center min-w-[140px]">
+                                    <span class="font-label-caps text-label-caps text-error block">SP III —
+                                        Consignee</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Cards Section -->
+            <section class="px-margin-desktop py-16 bg-surface-container-low">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Card 1 -->
+                    <a href="#/surat-maker"
+                        class="bg-white border-l-4 border-primary-container p-container-padding rounded-lg shadow-sm hover:shadow-md transition-all group flex flex-col gap-4">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center group-hover:bg-primary-container group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-primary-container group-hover:text-white"
+                                style="font-size: 32px;">upload_file</span>
+                        </div>
+                        <div>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Upload Data</h4>
+                            <p class="text-on-surface-variant font-body-md">
+                                Unggah data kontainer long-stay dari template Excel yang sudah ditentukan.
+                            </p>
+                        </div>
+                    </a>
+                    <!-- Card 2 -->
+                    <a href="#/surat-maker"
+                        class="bg-white border-l-4 border-primary-container p-container-padding rounded-lg shadow-sm hover:shadow-md transition-all group flex flex-col gap-4">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center group-hover:bg-primary-container group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-primary-container group-hover:text-white"
+                                style="font-size: 32px;">auto_awesome</span>
+                        </div>
+                        <div>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Automatically Generate</h4>
+                            <p class="text-on-surface-variant font-body-md">
+                                Sistem secara otomatis menentukan tingkatan surat peringatan dan menghitung tarif
+                                yang sesuai, dengan output yang siap diekspor menjadi format PEO.
+                            </p>
+                        </div>
+                    </a>
+                    <!-- Card 3 -->
+                    <a href="#/dashboard"
+                        class="bg-white border-l-4 border-primary-container p-container-padding rounded-lg shadow-sm hover:shadow-md transition-all group flex flex-col gap-4">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center group-hover:bg-primary-container group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-primary-container group-hover:text-white"
+                                style="font-size: 32px;">monitoring</span>
+                        </div>
+                        <div>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Dashboard Monitoring</h4>
+                            <p class="text-on-surface-variant font-body-md">
+                                Pemantauan kontainer long-stay yang sudah melakukan gate-out melalui visualisasi
+                                interaktif menggunakan Plotly secara real-time.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW: SURAT MAKER -->
+        <section id="viewSuratMaker"
+            class="hidden pt-24 pb-12 px-margin-desktop max-w-[1440px] mx-auto animate-in fade-in duration-300">
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-center gap-4 hover:shadow-md transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                    </div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Kontainer
+                            Terbaca</p>
+                        <h3 class="font-headline-md text-headline-md text-primary" id="smStatContainers">0</h3>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-center gap-4 hover:shadow-md transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">directions_boat</span>
+                    </div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Line Operator (LOP)
+                            Unik</p>
+                        <h3 class="font-headline-md text-headline-md text-secondary" id="smStatLops">0</h3>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-center gap-4 hover:shadow-md transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-tertiary-fixed/20 flex items-center justify-center text-tertiary">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+                    </div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Consignee Unik</p>
+                        <h3 class="font-headline-md text-headline-md text-tertiary" id="smStatConsignees">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Hand Column: Upload manifest and config -->
+                <div class="lg:col-span-5 space-y-6">
+                    <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</span>
+                                <h2 class="font-title-sm text-title-sm text-on-surface">Import Logistics Data</h2>
+                            </div>
+                            <button onclick="downloadExcelTemplate()"
+                                class="flex items-center gap-2 text-primary hover:underline font-label-caps text-label-caps">
+                                <span class="material-symbols-outlined text-sm">download</span>
+                                Download Template Excel
+                            </button>
+                        </div>
+
+                        <!-- Drag & Drop Area -->
+                        <div onclick="document.getElementById('manifestFile').click()" onpost="event.stopPropagation()"
+                            ondragover="event.preventDefault(); this.classList.add('border-primary')"
+                            ondragleave="this.classList.remove('border-primary')" ondrop="handleManifestDrop(event)"
+                            class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center bg-surface-container-low hover:border-primary transition-all cursor-pointer group mb-6"
+                            id="drop-area">
+
+                            <input type="file" id="manifestFile" class="hidden" accept=".xlsx, .xls"
+                                onchange="handleManifestFileSelect(event)">
+                            <div
+                                class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-4 group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">
+                                <span class="material-symbols-outlined text-4xl">upload_file</span>
+                            </div>
+                            <p class="font-title-sm text-title-sm mb-1 text-center" id="uploadStatusText">Upload Data
+                                Container</p>
+                            <p class="text-on-surface-variant font-body-md text-body-md text-center">Drag and drop your
+                                manifest Excel file here or click to browse.</p>
+                        </div>
+
+                        <!-- Controls Section -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="font-label-caps text-label-caps text-on-surface-variant block">Starting
+                                    Nomor Surat</label>
+                                <input id="startingNum"
+                                    class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                                    placeholder="e.g. TPS/LS/2026/001" type="text" value="TPS/LS/2026/001">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-label-caps text-label-caps text-on-surface-variant block">Tanggal
+                                    Surat</label>
+                                <input id="letterDate"
+                                    class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                                    type="date">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Preview Table -->
+                    <section
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm overflow-hidden">
+                        <h3 class="font-title-sm text-title-sm mb-4">Data Manifest Preview</h3>
+                        <div class="overflow-x-auto custom-scrollbar max-h-[300px]">
+                            <table class="w-full text-left border-collapse" id="smPreviewTable">
+                                <thead>
+                                    <tr class="bg-surface-container-low">
+                                        <th
+                                            class="px-4 py-3 font-label-caps text-label-caps border-b border-outline-variant whitespace-nowrap">
+                                            Container No</th>
+                                        <th
+                                            class="px-4 py-3 font-label-caps text-label-caps border-b border-outline-variant whitespace-nowrap">
+                                            Size</th>
+                                        <th
+                                            class="px-4 py-3 font-label-caps text-label-caps border-b border-outline-variant whitespace-nowrap">
+                                            Dwell Time</th>
+                                        <th
+                                            class="px-4 py-3 font-label-caps text-label-caps border-b border-outline-variant whitespace-nowrap">
+                                            Next Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="px-4 py-8 text-center text-on-surface-variant italic">
+                                            Silakan upload data manifest Excel untuk melihat preview.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Hand Column: Letter Group Preview and Trigger Generation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <section
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</span>
+                                    <h2 class="font-title-sm text-title-sm text-on-surface">Preview &amp; Batch
+                                        Generation</h2>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex justify-between items-center px-4 py-2 bg-surface-container-high rounded-lg border border-outline-variant mb-4">
+                                <p class="font-label-caps text-label-caps text-on-surface-variant" id="smBatchTitle">
+                                    Batch Result: 0 Surat Teridentifikasi</p>
+                                <div class="flex gap-4">
+                                    <span class="flex items-center gap-1 text-[11px] font-bold text-primary"><span
+                                            class="w-2 h-2 rounded-full bg-primary"></span> SP I</span>
+                                    <span class="flex items-center gap-1 text-[11px] font-bold text-secondary"><span
+                                            class="w-2 h-2 rounded-full bg-secondary"></span> SP II</span>
+                                    <span
+                                        class="flex items-center gap-1 text-[11px] font-bold text-tertiary-container"><span
+                                            class="w-2 h-2 rounded-full bg-tertiary-container"></span> SP III</span>
+                                </div>
+                            </div>
+
+                            <!-- Scrollable Group Card Container -->
+                            <div class="space-y-3 max-h-[480px] overflow-y-auto pr-2 custom-scrollbar"
+                                id="smLettersContainer">
+                                <div
+                                    class="p-8 border border-outline-variant border-dashed rounded-xl text-center text-on-surface-variant italic">
+                                    Surat akan terkelompok otomatis di sini setelah manifest berhasil diupload.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-outline-variant mt-6 flex justify-between items-center">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" id="smSelectAll"
+                                    class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
+                                    checked onchange="toggleSelectAllLetters(this)">
+                                <span
+                                    class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Select
+                                    All Letters</span>
+                            </label>
+                            <button onclick="generateLetters()"
+                                class="bg-primary hover:bg-brand-warning text-on-primary font-title-sm px-6 py-3.5 rounded-lg transition-all active:scale-95 shadow-md flex items-center gap-2">
+                                Generate Selected Letters
+                                <span class="material-symbols-outlined">auto_awesome</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: DASHBOARD (MONITORING) -->
+        <section id="viewDashboard"
+            class="hidden pt-24 pb-12 px-margin-desktop max-w-[1440px] mx-auto animate-in fade-in duration-300">
+            <!-- Filtering Panel -->
+            <section class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm mb-8">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant">
+                    <h3 class="font-title-sm text-title-sm text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined">filter_alt</span> Panel Filter &amp; Pencarian
+                    </h3>
+                    <button onclick="resetDashboardFilters()"
+                        class="text-xs text-primary hover:underline font-bold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">restart_alt</span> Reset Filter
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Search
+                            Container</label>
+                        <input type="text" id="filterSearch" oninput="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                            placeholder="e.g. MSKU1234">
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Line
+                            Operator (LOP)</label>
+                        <select id="filterLop" onchange="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                            <option value="">-- All LOPs --</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Consignee</label>
+                        <select id="filterConsignee" onchange="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                            <option value="">-- All Consignees --</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Bulan
+                            Gate Out</label>
+                        <select id="filterMonth" onchange="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                            <option value="">-- All Months --</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Tipe
+                            Container</label>
+                        <select id="filterType" onchange="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                            <option value="">-- All Types --</option>
+                            <option value="DRY">DRY</option>
+                            <option value="RFR">RFR</option>
+                            <option value="OVD">OVD / OVR</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Level
+                            Surat Terakhir</label>
+                        <select id="filterLastLetter" onchange="applyFilters()"
+                            class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                            <option value="">-- All Levels --</option>
+                            <option value="None">No Letter (None)</option>
+                            <option value="SP I LOP">SP I LOP</option>
+                            <option value="SP I Consignee">SP I Consignee</option>
+                            <option value="SP II LOP">SP II LOP</option>
+                            <option value="SP II Consignee">SP II Consignee</option>
+                            <option value="SP III LOP">SP III LOP</option>
+                            <option value="SP III Consignee">SP III Consignee</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPI summary cards -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap- gutter mb-8">
+                <!-- Card 1 -->
+                <div class="bg-white border-t-4 border-primary p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Total Container
+                    </p>
+                    <h3 class="font-headline-md text-2xl text-primary font-extrabold mt-1" id="kpiContainers">0</h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Containers Gate Out</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white border-t-4 border-[#0a7bc0] p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Rata Dwell Days
+                    </p>
+                    <h3 class="font-headline-md text-2xl text-[#0a7bc0] font-extrabold mt-1" id="kpiAvgDwell">0</h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Average days in yard</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white border-t-4 border-[#0475bc] p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Median Dwell</p>
+                    <h3 class="font-headline-md text-2xl text-[#0475bc] font-extrabold mt-1" id="kpiMedianDwell">0</h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Median days in yard</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white border-t-4 border-brand-warning p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Max Longstay</p>
+                    <h3 class="font-headline-md text-[18px] text-brand-warning font-extrabold mt-1" id="kpiMaxDwell">0
+                    </h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1" id="kpiMaxContainer">-</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-white border-t-4 border-[#63b3fe] p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Unique LOP</p>
+                    <h3 class="font-headline-md text-2xl text-secondary font-extrabold mt-1" id="kpiLops">0</h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Line Operator agents</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-white border-t-4 border-tertiary p-4 rounded-xl shadow-sm">
+                    <p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Unique Consignee
+                    </p>
+                    <h3 class="font-headline-md text-2xl text-tertiary font-extrabold mt-1" id="kpiConsignees">0</h3>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Registered importir</p>
+                </div>
+            </section>
+
+            <!-- Visualisasi Analitik Grid -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+                <!-- Boxplot & Bar Chart -->
+                <div class="lg:col-span-6 bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
+                    <div id="chartBoxplot" class="w-full h-[360px]"></div>
+                </div>
+                <div class="lg:col-span-6 bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
+                    <div id="chartVolumeLop" class="w-full h-[360px]"></div>
+                </div>
+
+                <!-- Monthly stacked bar & Donut Chart -->
+                <div class="lg:col-span-6 bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
+                    <div id="chartMonthlyStacked" class="w-full h-[360px]"></div>
+                </div>
+                <div class="lg:col-span-6 bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
+                    <div id="chartLastLetterDonut" class="w-full h-[360px]"></div>
+                </div>
+            </section>
+
+            <!-- Interactive CRUD Table -->
+            <section
+                class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm overflow-hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="font-title-sm text-title-sm text-on-surface">Data Management Terminal</h2>
+                        <p class="text-xs text-on-surface-variant" id="tableRecordCount">Menampilkan 0 dari 0 baris</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="exportFilteredToExcel()"
+                            class="bg-surface-container hover:bg-outline-variant text-on-surface font-title-sm text-xs px-4 py-2.5 rounded-lg transition-all active:scale-95 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[16px]">file_download</span> Export filtered
+                            Excel
+                        </button>
+                        <button onclick="openAddContainerModal()"
+                            class="bg-primary hover:bg-brand-warning text-on-primary font-title-sm text-xs px-4 py-2.5 rounded-lg transition-all active:scale-95 flex items-center gap-2 shadow-sm">
+                            <span class="material-symbols-outlined text-[16px]">add_circle</span> Tambah Data Kontainer
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto custom-scrollbar max-h-[500px]">
+                    <table class="w-full text-left border-collapse min-w-[2800px]" id="dbMainTable">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant">
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    No</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Container No</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Size</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Status</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Type</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Doc Clearance</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Stack Ts</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Gate Out Ts</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    LOP Agent</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter I LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter I LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter II LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter II LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter III LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter III LOP</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter I Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter I Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter II Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter II Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Number Letter III Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Date Letter III Consignee</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap font-bold text-tertiary">
+                                    Dwelling Time</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap">
+                                    Last SP Level</th>
+                                <th
+                                    class="px-4 py-3 font-label-caps text-xs border-b border-outline-variant whitespace-nowrap text-center">
+                                    Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded rows via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Pagination -->
+                <div class="flex items-center justify-between border-t border-outline-variant pt-4 mt-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-on-surface-variant">Rows per page:</span>
+                        <select id="tablePageSize" onchange="changePageSize(this.value)"
+                            class="bg-surface-container-low border border-outline-variant rounded-md px-2 py-1 text-xs outline-none">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changePage(-1)"
+                            class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low disabled:opacity-30"
+                            id="btnPrevPage">
+                            <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                        </button>
+                        <span class="text-xs font-bold" id="paginationDisplay">Page 1 of 1</span>
+                        <button onclick="changePage(1)"
+                            class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low disabled:opacity-30"
+                            id="btnNextPage">
+                            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="bg-surface-container text-on-surface-variant py-8 border-t border-outline-variant w-full mt-12">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-desktop w-full gap-4 max-w-[1440px] mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <span class="font-label-caps text-label-caps font-bold text-primary">TPS SURABAYA</span>
+                <p class="text-[11px] opacity-70">© 2026 PT Terminal Petikemas Surabaya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODALS & FLOATING OVERLAYS
+         ========================================== -->
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODAL: ADD CONTAINER -->
+    <div id="addModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] p-4">
+        <div
+            class="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden border border-outline-variant max-h-[90vh] flex flex-col justify-between">
+            <div class="px-6 py-4 bg-primary text-white flex justify-between items-center">
+                <h3 class="font-title-sm text-title-sm flex items-center gap-2">
+                    <span class="material-symbols-outlined">add_circle</span> Tambah Data Kontainer Baru
+                </h3>
+                <button onclick="closeAddContainerModal()" class="text-white hover:opacity-80"><span
+                        class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="addForm" onsubmit="submitAddContainer(event)"
+                class="px-6 py-4 space-y-4 overflow-y-auto custom-scrollbar flex-grow">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">No
+                            Kontainer (Wajib Unik)</label>
+                        <input type="text" name="containerNo" required placeholder="e.g. MSKU1234567"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Ukuran
+                            (Size)</label>
+                        <select name="size"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="20">20'</option>
+                            <option value="40" selected>40'</option>
+                            <option value="45">45'</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Status</label>
+                        <select name="status"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="FULL" selected>FULL</option>
+                            <option value="EMPTY">EMPTY</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Tipe</label>
+                        <select name="type"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="DRY" selected>DRY</option>
+                            <option value="RFR">RFR (Reefer)</option>
+                            <option value="OVD">OVD (Overdimension)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Dok
+                            Clearance</label>
+                        <select name="documentType"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="SPPB" selected>SPPB</option>
+                            <option value="BC23">BC23</option>
+                            <option value="PLP">PLP</option>
+                            <option value="LELANG">LELANG</option>
+                            <option value="BCF15">BCF15</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Line
+                            Operator Name</label>
+                        <input type="text" name="lopName" placeholder="e.g. MAERSK"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="col-span-2 space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Nama
+                            Consignee (Importir)</label>
+                        <input type="text" name="consigneeName" placeholder="e.g. PT INDOFOOD"
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Tanggal
+                            Stack (Arrival)</label>
+                        <input type="datetime-local" name="stackTs" required
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="font-label-caps text-[11px] text-on-surface-variant block uppercase font-bold">Tanggal
+                            Gate Out</label>
+                        <input type="datetime-local" name="gateOutTs" required
+                            class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                </div>
+
+                <div class="border-t border-outline-variant pt-4">
+                    <h4 class="font-title-sm text-sm text-primary mb-3 font-bold">Riwayat Surat Peringatan LOP</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter I LOP</label>
+                            <input type="text" name="numLetterILop" placeholder="e.g. TPS/LS/2026/001"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter I LOP</label>
+                            <input type="date" name="dateLetterILop"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter II LOP</label>
+                            <input type="text" name="numLetterIILop" placeholder="e.g. TPS/LS/2026/002"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter II LOP</label>
+                            <input type="date" name="dateLetterIILop"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter III LOP</label>
+                            <input type="text" name="numLetterIIILop" placeholder="e.g. TPS/LS/2026/003"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter III LOP</label>
+                            <input type="date" name="dateLetterIIILop"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-outline-variant pt-4">
+                    <h4 class="font-title-sm text-sm text-tertiary mb-3 font-bold">Riwayat Surat Peringatan Consignee
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter I Consignee</label>
+                            <input type="text" name="numLetterIConsignee" placeholder="e.g. TPS/LSC/2026/001"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter I Consignee</label>
+                            <input type="date" name="dateLetterIConsignee"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter II Consignee</label>
+                            <input type="text" name="numLetterIIConsignee" placeholder="e.g. TPS/LSC/2026/002"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter II Consignee</label>
+                            <input type="date" name="dateLetterIIConsignee"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Number
+                                Letter III Consignee</label>
+                            <input type="text" name="numLetterIIIConsignee" placeholder="e.g. TPS/LSC/2026/003"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="font-label-caps text-[10px] text-on-surface-variant block uppercase font-bold">Date
+                                Letter III Consignee</label>
+                            <input type="date" name="dateLetterIIIConsignee"
+                                class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3 border-t border-outline-variant">
+                    <button type="button" onclick="closeAddContainerModal()"
+                        class="px-4 py-2 border border-outline rounded-lg text-sm hover:bg-surface-container-low transition-all">Batal</button>
+                    <button type="submit"
+                        class="px-5 py-2 bg-primary hover:bg-brand-warning text-white rounded-lg text-sm font-bold shadow-sm transition-all flex items-center gap-2">
+                        Simpan Rekord <span class="material-symbols-outlined text-[16px]">save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: DELETE CONFIRMATION -->
+    <div id="deleteModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] p-4 animate-in fade-in duration-100">
+        <div
+            class="bg-white rounded-xl shadow-xl w-full max-w-sm overflow-hidden border border-outline-variant p-6 space-y-4">
+            <div class="flex items-center gap-3 text-error">
+                <span class="material-symbols-outlined text-4xl">warning</span>
+                <h3 class="font-title-sm text-title-sm">Konfirmasi Hapus Data</h3>
+            </div>
+            <p class="text-sm text-on-surface-variant">Apakah Anda yakin ingin menghapus data kontainer <strong
+                    id="deleteTargetNo" class="text-on-surface font-bold">-</strong> secara permanen dari dashboard
+                monitoring ini?</p>
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeDeleteModal()"
+                    class="px-4 py-2 border border-outline rounded-lg text-sm hover:bg-surface-container-low transition-all">Batal</button>
+                <button onclick="confirmDeleteRow()"
+                    class="px-4 py-2 bg-error hover:bg-red-800 text-white rounded-lg text-sm font-bold shadow-sm transition-all">Hapus
+                    Permanen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING SHIMMER FULL-SCREEN -->
+    <div id="loadingOverlay"
+        class="fixed inset-0 bg-black/40 z-[999] hidden flex-col items-center justify-center text-white gap-4">
+        <div class="w-16 h-16 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
+        <p class="font-title-sm text-lg font-bold" id="loadingText">Processing...</p>
+    </div>
+
+
+    <!-- ==========================================
+         FRONTEND APPLICATION LOGIC (JS)
+         ========================================== -->
+    <script>
+        // Global state variable
+        let authenticatedUser = null;
+        let originalDashboardData = [];
+        let filteredDashboardData = [];
+        let smParsedContainers = [];
+        let smParsedLetters = [];
+
+        // Pagination state
+        let tablePage = 1;
+        let tablePageSize = 20;
+        let activeEditRowIndex = null; // Inline editing row tracking
+        let deleteTargetContainerNo = null;
+
+        // Initialize Application
+        window.addEventListener('load', () => {
+            // Check auth state in sessionStorage
+            const savedUser = sessionStorage.getItem('logged_user');
+            if (savedUser) {
+                authenticatedUser = JSON.parse(savedUser);
+                document.getElementById('userDisplayName').innerText = authenticatedUser.username.toUpperCase();
+            }
+
+            // Bind starting date to today
+            document.getElementById('letterDate').value = new Date().toISOString().split('T')[0];
+
+            // Setup routing
+            window.addEventListener('hashchange', routeHandler);
+            routeHandler();
+        });
+
+        // ==========================================
+        // SPA ROUTING
+        // ==========================================
+        function routeHandler() {
+            const hash = window.location.hash || '#/login';
+
+            // Route guards
+            if (!authenticatedUser && hash !== '#/login') {
+                window.location.hash = '#/login';
+                return;
+            }
+            if (authenticatedUser && hash === '#/login') {
+                window.location.hash = '#/home';
+                return;
+            }
+
+            // Hide all views
+            document.getElementById('viewLogin').classList.add('hidden');
+            document.getElementById('viewHome').classList.add('hidden');
+            document.getElementById('viewSuratMaker').classList.add('hidden');
+            document.getElementById('viewDashboard').classList.add('hidden');
+            document.getElementById('globalHeader').classList.add('hidden');
+
+            // Deactivate all nav links
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+
+            if (hash === '#/login') {
+                document.getElementById('viewLogin').classList.remove('hidden');
+                document.body.style.background = 'linear-gradient(135deg, #0a7bc0 0%, #0475bc 100%)';
+            } else {
+                document.getElementById('globalHeader').classList.remove('hidden');
+                document.body.style.background = '#fcf9f8';
+
+                if (hash === '#/home') {
+                    document.getElementById('viewHome').classList.remove('hidden');
+                    document.getElementById('navHome').classList.add('active');
+                } else if (hash === '#/surat-maker') {
+                    document.getElementById('viewSuratMaker').classList.remove('hidden');
+                    document.getElementById('navSuratMaker').classList.add('active');
+                } else if (hash === '#/dashboard') {
+                    document.getElementById('viewDashboard').classList.remove('hidden');
+                    document.getElementById('navDashboard').classList.add('active');
+                    loadDashboardData();
+                }
+            }
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function showToast(text, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast max-w-sm w-full bg-white shadow-xl rounded-xl border-l-4 p-4 pointer-events-auto flex items-start gap-3 z-50`;
+
+            if (type === 'success') {
+                toast.classList.add('border-success-green');
+                toast.innerHTML = `
+                    <span class="material-symbols-outlined text-success-green">check_circle</span>
+                    <div>
+                        <p class="font-bold text-sm text-on-surface">Sukses</p>
+                        <p class="text-xs text-on-surface-variant">${text}</p>
+                    </div>
+                `;
+            } else if (type === 'error') {
+                toast.classList.add('border-error-red');
+                toast.innerHTML = `
+                    <span class="material-symbols-outlined text-error-red">cancel</span>
+                    <div>
+                        <p class="font-bold text-sm text-on-surface">Error</p>
+                        <p class="text-xs text-on-surface-variant">${text}</p>
+                    </div>
+                `;
+            } else {
+                toast.classList.add('border-brand-warning');
+                toast.innerHTML = `
+                    <span class="material-symbols-outlined text-brand-warning">warning</span>
+                    <div>
+                        <p class="font-bold text-sm text-on-surface">Peringatan</p>
+                        <p class="text-xs text-on-surface-variant">${text}</p>
+                    </div>
+                `;
+            }
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-all', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function showLoading(show, text = 'Processing...') {
+            const overlay = document.getElementById('loadingOverlay');
+            document.getElementById('loadingText').innerText = text;
+            if (show) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+            } else {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+        }
+
+        // ==========================================
+        // VIEW LOGIC: LOGIN
+        // ==========================================
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerText = 'visibility';
+            }
+        }
+
+        async function submitLogin(event) {
+            event.preventDefault();
+            const form = document.getElementById('loginForm');
+            const usernameInput = form.username.value;
+            const passwordInput = form.password.value;
+            const errorMsg = document.getElementById('errorMessage');
+            const btn = document.getElementById('loginBtn');
+            const originalContent = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...`;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: usernameInput, password: passwordInput })
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    authenticatedUser = result.user;
+                    sessionStorage.setItem('logged_user', JSON.stringify(result.user));
+                    document.getElementById('userDisplayName').innerText = authenticatedUser.username.toUpperCase();
+
+                    form.reset();
+                    errorMsg.classList.add('hidden');
+                    window.location.hash = '#/home';
+                } else {
+                    throw new Error(result.message || 'Kredensial tidak valid');
+                }
+            } catch (err) {
+                errorMsg.classList.remove('hidden');
+                document.getElementById('errorText').innerText = err.message;
+
+                // Shake effect
+                const card = document.querySelector('.login-card');
+                card.classList.add('animate-bounce');
+                setTimeout(() => card.classList.remove('animate-bounce'), 500);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        }
+
+        function handleLogout() {
+            authenticatedUser = null;
+            sessionStorage.removeItem('logged_user');
+            window.location.hash = '#/login';
+            showToast('Anda berhasil logout.', 'info');
+        }
+
+        // ==========================================
+        // VIEW LOGIC: SURAT MAKER
+        // ==========================================
+        function downloadExcelTemplate() {
+            window.open('/api/download-template', '_blank');
+            showToast('Mengunduh template manifest...', 'success');
+        }
+
+        function handleManifestFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) uploadManifestFile(file);
+        }
+
+        function handleManifestDrop(event) {
+            event.preventDefault();
+            document.getElementById('drop-area').classList.remove('border-primary');
+            const file = event.dataTransfer.files[0];
+            if (file) uploadManifestFile(file);
+        }
+
+        async function uploadManifestFile(file) {
+            const fileExt = file.name.split('.').pop().toLowerCase();
+            if (fileExt !== 'xlsx' && fileExt !== 'xls') {
+                showToast('Mohon upload file Excel (.xlsx atau .xls).', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('manifest', file);
+
+            showLoading(true, 'Sedang mengunggah dan memverifikasi data manifest...');
+            document.getElementById('uploadStatusText').innerHTML = `<span class="text-primary font-bold">Berkas Terpilih: ${file.name}</span>`;
+
+            try {
+                const response = await fetch('/api/parse-manifest', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    smParsedContainers = result.containers;
+                    smParsedLetters = result.letters.map(l => ({ ...l, selected: true })); // default check all
+
+                    // Update UI Statistics
+                    document.getElementById('smStatContainers').innerText = result.summary.totalContainers.toLocaleString('id-ID');
+                    document.getElementById('smStatLops').innerText = result.summary.totalLops;
+                    document.getElementById('smStatConsignees').innerText = result.summary.totalConsignees;
+                    document.getElementById('smBatchTitle').innerText = `Batch Result: ${result.summary.totalLettersIdentified} Surat Teridentifikasi`;
+
+                    // Render Preview Table
+                    renderSuratMakerPreviewTable();
+
+                    // Render Letter Cards
+                    renderLetterGroupCards();
+
+                    showToast('Manifest sukses diproses. Surat siap dibuat!', 'success');
+                } else {
+                    throw new Error(result.message || 'Gagal memproses file manifest.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+                document.getElementById('uploadStatusText').innerText = 'Upload Data Container Gagal';
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function renderSuratMakerPreviewTable() {
+            const tbody = document.querySelector('#smPreviewTable tbody');
+            tbody.innerHTML = '';
+
+            if (smParsedContainers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-on-surface-variant italic">Manifest kosong.</td></tr>`;
+                return;
+            }
+
+            // Show first 15 rows for preview
+            const previewRows = smParsedContainers.slice(0, 15);
+            previewRows.forEach(c => {
+                let badgeClass = 'bg-gray-100 text-gray-800';
+                if (c.nextLetter.startsWith('SP I')) badgeClass = 'bg-primary-container/10 text-primary-container';
+                else if (c.nextLetter.startsWith('SP II')) badgeClass = 'bg-secondary-container/10 text-secondary';
+                else if (c.nextLetter.startsWith('SP III')) badgeClass = 'bg-error-container text-error';
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-surface-container-low transition-colors border-b border-outline-variant';
+                row.innerHTML = `
+                    <td class="px-4 py-2.5 font-bold text-body-md">${c.containerNo}</td>
+                    <td class="px-4 py-2.5 font-body-md">${c.size}' HC</td>
+                    <td class="px-4 py-2.5 font-bold text-tertiary">${c.days} Hari</td>
+                    <td class="px-4 py-2.5 font-body-md"><span class="px-2 py-1 rounded-md text-[10px] font-bold ${badgeClass}">${c.nextLetter}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            if (smParsedContainers.length > 15) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="4" class="px-4 py-2 text-center text-xs text-on-surface-variant italic">Dan ${smParsedContainers.length - 15} baris kontainer lainnya terunggah...</td>`;
+                tbody.appendChild(row);
+            }
+        }
+
+        function renderLetterGroupCards() {
+            const container = document.getElementById('smLettersContainer');
+            container.innerHTML = '';
+
+            if (smParsedLetters.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 border border-outline-variant border-dashed rounded-xl text-center text-on-surface-variant italic">
+                        Semua kontainer lengkap. Tidak ada surat peringatan yang perlu dibuat.
+                    </div>
+                `;
+                return;
+            }
+
+            smParsedLetters.forEach(letter => {
+                let badgeClass = 'bg-primary-container/10 text-primary-container';
+                if (letter.level.startsWith('SP II')) badgeClass = 'bg-secondary-container/10 text-secondary';
+                else if (letter.level.startsWith('SP III')) badgeClass = 'bg-error-container text-error';
+
+                const card = document.createElement('div');
+                card.className = `p-4 border ${letter.selected ? 'border-primary' : 'border-outline-variant'} rounded-xl hover:border-primary transition-all flex justify-between items-center group cursor-pointer bg-white`;
+                card.onclick = () => toggleLetterCardSelection(letter.id);
+
+                card.innerHTML = `
+                    <div class="flex gap-4 items-center">
+                        <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" ${letter.selected ? 'checked' : ''} onclick="event.stopPropagation(); toggleLetterCardSelection(${letter.id})">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container/20 group-hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <div>
+                            <h4 class="font-title-sm text-sm text-on-surface">${letter.level} — ${letter.recipientName} (${letter.recipientType})</h4>
+                            <p class="text-[12px] text-on-surface-variant">Total: ${letter.totalContainers} Container | Nominal: Rp ${letter.totalValue.toLocaleString('id-ID')},-</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-1 rounded-md font-label-caps text-[10px] ${badgeClass}">READY</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleLetterCardSelection(id) {
+            const letter = smParsedLetters.find(l => l.id === id);
+            if (letter) {
+                letter.selected = !letter.selected;
+                renderLetterGroupCards();
+
+                // Keep SelectAll check in sync
+                const allSelected = smParsedLetters.every(l => l.selected);
+                document.getElementById('smSelectAll').checked = allSelected;
+            }
+        }
+
+        function toggleSelectAllLetters(selectAllCheckbox) {
+            const checked = selectAllCheckbox.checked;
+            smParsedLetters.forEach(l => l.selected = checked);
+            renderLetterGroupCards();
+        }
+
+        async function generateLetters() {
+            const selected = smParsedLetters.filter(l => l.selected);
+            if (selected.length === 0) {
+                showToast('Mohon pilih minimal satu surat untuk dibuat.', 'warning');
+                return;
+            }
+
+            const startingNumber = document.getElementById('startingNum').value;
+            const letterDate = document.getElementById('letterDate').value;
+
+            showLoading(true, `Sedang membuat ${selected.length} surat dalam berkas .zip ...`);
+
+            try {
+                const response = await fetch('/api/generate-letters', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        startingNumber,
+                        letterDate,
+                        letters: selected
+                    })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Surat_Peringatan_Longstay_${new Date().toISOString().split('T')[0]}.zip`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+
+                    showToast('Surat berhasil dibuat dan diunduh!', 'success');
+                } else {
+                    const result = await response.json();
+                    throw new Error(result.message || 'Gagal generate surat.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+
+        // ==========================================
+        // VIEW LOGIC: DASHBOARD & ANALYTICS
+        // ==========================================
+        async function loadDashboardData() {
+            showLoading(true, 'Sedang sinkronisasi data dashboard dari server...');
+            try {
+                const response = await fetch('/api/dashboard-data');
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    originalDashboardData = result.data;
+
+                    // Render Filter dropdown options once
+                    populateDashboardFilterOptions(result.filterOptions);
+
+                    // Apply filters to calculate dynamic state and render
+                    applyFilters();
+                } else {
+                    throw new Error(result.message || 'Gagal memuat data dari server.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function populateDashboardFilterOptions(options) {
+            // Clear but keep first default option
+            const lopSelect = document.getElementById('filterLop');
+            lopSelect.innerHTML = '<option value="">-- All LOPs --</option>';
+            options.lops.forEach(l => {
+                lopSelect.innerHTML += `<option value="${l}">${l}</option>`;
+            });
+
+            const consSelect = document.getElementById('filterConsignee');
+            consSelect.innerHTML = '<option value="">-- All Consignees --</option>';
+            options.consignees.forEach(c => {
+                consSelect.innerHTML += `<option value="${c}">${c}</option>`;
+            });
+
+            const monthSelect = document.getElementById('filterMonth');
+            monthSelect.innerHTML = '<option value="">-- All Months --</option>';
+            options.months.forEach(m => {
+                // Formatting "2026-03" to readable "Maret 2026"
+                const parts = m.split('-');
+                const names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const readable = `${names[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+                monthSelect.innerHTML += `<option value="${m}">${readable}</option>`;
+            });
+        }
+
+        function resetDashboardFilters() {
+            document.getElementById('filterSearch').value = '';
+            document.getElementById('filterLop').value = '';
+            document.getElementById('filterConsignee').value = '';
+            document.getElementById('filterMonth').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterLastLetter').value = '';
+            applyFilters();
+            showToast('Filter telah direset ke seluruh data.', 'info');
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+            const lop = document.getElementById('filterLop').value;
+            const consignee = document.getElementById('filterConsignee').value;
+            const month = document.getElementById('filterMonth').value;
+            const type = document.getElementById('filterType').value;
+            const lastLetter = document.getElementById('filterLastLetter').value;
+
+            // Cumulative AND filter logic
+            filteredDashboardData = originalDashboardData.filter(d => {
+                if (search && !d.containerNo.toLowerCase().includes(search)) return false;
+                if (lop && d.lopName !== lop) return false;
+                if (consignee && d.consigneeName !== consignee) return false;
+                if (type && d.type !== type) return false;
+                if (lastLetter && d.lastLetterLevel !== lastLetter) return false;
+                if (month) {
+                    if (!d.gateOutTs) return false;
+                    const date = new Date(d.gateOutTs);
+                    const y = date.getFullYear();
+                    const m = String(date.getMonth() + 1).padStart(2, '0');
+                    if (`${y}-${m}` !== month) return false;
+                }
+                return true;
+            });
+
+            // Refresh view parts
+            calculateDashboardKPIs();
+            renderDashboardPlots();
+            tablePage = 1; // reset page to 1
+            renderDashboardTable();
+        }
+
+        function calculateDashboardKPIs() {
+            const data = filteredDashboardData;
+
+            // Total Containers
+            document.getElementById('kpiContainers').innerText = data.length.toLocaleString('id-ID');
+
+            // Unique LOP and Consignees
+            const uniqueLops = [...new Set(data.map(d => d.lopName).filter(Boolean))].length;
+            const uniqueCons = [...new Set(data.map(d => d.consigneeName).filter(Boolean))].length;
+            document.getElementById('kpiLops').innerText = uniqueLops;
+            document.getElementById('kpiConsignees').innerText = uniqueCons;
+
+            // Dwell Days details
+            const dwellDays = data.map(d => d.dwellDays).filter(d => d !== null && d >= 0);
+
+            let avgDwell = 0;
+            let medianDwell = 0;
+            let maxDwell = 0;
+            let maxContainer = '-';
+
+            if (dwellDays.length > 0) {
+                // Average
+                const sum = dwellDays.reduce((acc, v) => acc + v, 0);
+                avgDwell = (sum / dwellDays.length).toFixed(1);
+
+                // Median
+                const sorted = [...dwellDays].sort((a, b) => a - b);
+                const mid = Math.floor(sorted.length / 2);
+                medianDwell = sorted.length % 2 !== 0 ? sorted[mid] : ((sorted[mid - 1] + sorted[mid]) / 2).toFixed(1);
+
+                // Maximum
+                maxDwell = Math.max(...dwellDays);
+                const maxObj = data.find(d => d.dwellDays === maxDwell);
+                if (maxObj) maxContainer = maxObj.containerNo;
+            }
+
+            document.getElementById('kpiAvgDwell').innerText = `${avgDwell} Hari`;
+            document.getElementById('kpiMedianDwell').innerText = `${medianDwell} Hari`;
+            document.getElementById('kpiMaxDwell').innerText = `${maxDwell} Hari`;
+            document.getElementById('kpiMaxContainer').innerText = maxContainer;
+        }
+
+        // ==========================================
+        // PLOTLY CHARTS CREATIONS
+        // ==========================================
+        function renderDashboardPlots() {
+            const data = filteredDashboardData;
+
+            // Common Layout configurations
+            const layoutCommon = {
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                margin: { t: 50, b: 50, l: 60, r: 20 },
+                font: { family: 'Plus Jakarta Sans', size: 11, color: '#404750' }
+            };
+
+            // 1. Boxplot - Dwell Days per LOP
+            const lopsForBox = [...new Set(data.map(d => d.lopName))].filter(Boolean);
+            const boxTraces = lopsForBox.map(lop => {
+                const yValues = data.filter(d => d.lopName === lop).map(d => d.dwellDays);
+                return {
+                    y: yValues,
+                    name: lop,
+                    type: 'box',
+                    boxpoints: 'suspectedoutliers',
+                    marker: { color: '#0a7bc0' }
+                };
+            });
+            Plotly.newPlot('chartBoxplot', boxTraces, {
+                ...layoutCommon,
+                title: '<b>Distribusi Dwell Days per Line Operator (LOP)</b>',
+                yaxis: { title: 'Dwell Days (Hari)', gridcolor: '#f0f0f0' },
+                xaxis: { gridcolor: '#f0f0f0' },
+                showlegend: false
+            }, { responsive: true, displayModeBar: false });
+
+            // 2. Bar Chart Horizontal - Volume per LOP
+            const lopCounts = {};
+            data.forEach(d => {
+                if (d.lopName) lopCounts[d.lopName] = (lopCounts[d.lopName] || 0) + 1;
+            });
+            const sortedLops = Object.entries(lopCounts).sort((a, b) => a[1] - b[1]); // ascending for horizontal bar
+            const barTrace = {
+                y: sortedLops.map(e => e[0]),
+                x: sortedLops.map(e => e[1]),
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: '#0475bc' }
+            };
+            Plotly.newPlot('chartVolumeLop', [barTrace], {
+                ...layoutCommon,
+                title: '<b>Volume Kontainer Longstay per LOP</b>',
+                xaxis: { title: 'Jumlah Kontainer', gridcolor: '#f0f0f0' },
+                margin: { ...layoutCommon.margin, l: 100 }
+            }, { responsive: true, displayModeBar: false });
+
+            // On-Click action for volume bar -> Filter LOP automatically
+            const volumePlotEl = document.getElementById('chartVolumeLop');
+            volumePlotEl.on('plotly_click', function (clickData) {
+                const clickedLop = clickData.points[0].y;
+                if (clickedLop) {
+                    document.getElementById('filterLop').value = clickedLop;
+                    applyFilters();
+                    showToast(`Dashboard difilter khusus LOP: ${clickedLop}`, 'info');
+                }
+            });
+
+            // 3. Stacked Bar - Volume per Bulan by Tipe
+            const monthlyTypes = {};
+            data.forEach(d => {
+                if (!d.gateOutTs) return;
+                const date = new Date(d.gateOutTs);
+                const year = date.getFullYear();
+                if (year > 2026) return; // filter future outlier year (2034)
+
+                const monthStr = `${year}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+
+                if (!monthlyTypes[monthStr]) monthlyTypes[monthStr] = { DRY: 0, RFR: 0, OVD: 0 };
+
+                let typeKey = 'DRY';
+                if (d.type === 'RFR') typeKey = 'RFR';
+                else if (d.type === 'OVD' || d.type === 'OVR') typeKey = 'OVD';
+
+                monthlyTypes[monthStr][typeKey]++;
+            });
+
+            const sortedMonths = Object.keys(monthlyTypes).sort();
+            const traceDry = { x: sortedMonths, y: sortedMonths.map(m => monthlyTypes[m].DRY), name: 'DRY', type: 'bar', marker: { color: '#00629f' } };
+            const traceRfr = { x: sortedMonths, y: sortedMonths.map(m => monthlyTypes[m].RFR), name: 'REEFER', type: 'bar', marker: { color: '#63b3fe' } };
+            const traceOvd = { x: sortedMonths, y: sortedMonths.map(m => monthlyTypes[m].OVD), name: 'OVD', type: 'bar', marker: { color: '#f89c3f' } };
+
+            Plotly.newPlot('chartMonthlyStacked', [traceDry, traceRfr, traceOvd], {
+                ...layoutCommon,
+                title: '<b>Volume Gate Out Bulanan berdasarkan Tipe</b>',
+                barmode: 'stack',
+                yaxis: { title: 'Jumlah Kontainer', gridcolor: '#f0f0f0' },
+                xaxis: { title: 'Bulan', gridcolor: '#f0f0f0' }
+            }, { responsive: true, displayModeBar: false });
+
+            // 4. Donut Chart - Level Surat Terakhir
+            const lettersCount = { 'No Letter': 0, 'SP I LOP': 0, 'SP I Consignee': 0, 'SP II LOP': 0, 'SP II Consignee': 0, 'SP III LOP': 0, 'SP III Consignee': 0 };
+            data.forEach(d => {
+                const lvl = d.lastLetterLevel === 'None' ? 'No Letter' : d.lastLetterLevel;
+                if (lvl in lettersCount) lettersCount[lvl]++;
+            });
+            const donutTrace = {
+                values: Object.values(lettersCount),
+                labels: Object.keys(lettersCount),
+                type: 'pie',
+                hole: 0.4,
+                marker: {
+                    colors: ['#cbd5e1', '#0475bc', '#98cbff', '#0a7bc0', '#9bcbff', '#ba1a1a', '#ffb877']
+                }
+            };
+            Plotly.newPlot('chartLastLetterDonut', [donutTrace], {
+                ...layoutCommon,
+                title: '<b>Status Tingkat Surat Peringatan Akhir</b>',
+                margin: { ...layoutCommon.margin, l: 30, r: 30 }
+            }, { responsive: true, displayModeBar: false });
+        }
+
+        // ==========================================
+        // DYNAMIC TABLE RENDERING & CRUD
+        // ==========================================
+        function renderDashboardTable() {
+            const tbody = document.querySelector('#dbMainTable tbody');
+            tbody.innerHTML = '';
+
+            const data = filteredDashboardData;
+            document.getElementById('tableRecordCount').innerText = `Menampilkan ${data.length === 0 ? 0 : (tablePage - 1) * tablePageSize + 1} s/d ${Math.min(tablePage * tablePageSize, data.length)} dari ${data.length} baris`;
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="12" class="px-4 py-12 text-center text-on-surface-variant italic">Tidak ada rekord data kontainer longstay yang cocok dengan filter.</td></tr>`;
+
+                document.getElementById('paginationDisplay').innerText = 'Page 1 of 1';
+                document.getElementById('btnPrevPage').disabled = true;
+                document.getElementById('btnNextPage').disabled = true;
+                return;
+            }
+
+            // Pagination logic
+            const totalPages = Math.ceil(data.length / tablePageSize);
+            document.getElementById('paginationDisplay').innerText = `Page ${tablePage} of ${totalPages}`;
+            document.getElementById('btnPrevPage').disabled = tablePage === 1;
+            document.getElementById('btnNextPage').disabled = tablePage === totalPages;
+
+            const startIndex = (tablePage - 1) * tablePageSize;
+            const pageRows = data.slice(startIndex, startIndex + tablePageSize);
+
+            pageRows.forEach((row, localIndex) => {
+                const globalIndex = startIndex + localIndex;
+                const isEditing = activeEditRowIndex === globalIndex;
+
+                let letterBadge = 'bg-gray-100 text-gray-800';
+                if (row.lastLetterLevel.startsWith('SP I')) letterBadge = 'bg-primary-container/10 text-primary-container font-bold';
+                else if (row.lastLetterLevel.startsWith('SP II')) letterBadge = 'bg-secondary-container/10 text-secondary font-bold';
+                else if (row.lastLetterLevel.startsWith('SP III')) letterBadge = 'bg-error-container text-error font-bold';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-surface-container-low transition-colors border-b border-outline-variant';
+
+                if (isEditing) {
+                    // Render edit form inputs
+                    tr.innerHTML = `
+                        <td class="px-4 py-2 font-bold">${row.no}</td>
+                        <td class="px-4 py-2 font-bold text-primary">${row.containerNo}</td>
+                        <td class="px-2 py-2">
+                            <select id="editSize" class="bg-white border rounded p-1 text-xs outline-none">
+                                <option value="20" ${row.size === 20 ? 'selected' : ''}>20'</option>
+                                <option value="40" ${row.size === 40 ? 'selected' : ''}>40'</option>
+                                <option value="45" ${row.size === 45 ? 'selected' : ''}>45'</option>
+                            </select>
+                        </td>
+                        <td class="px-2 py-2">
+                            <select id="editStatus" class="bg-white border rounded p-1 text-xs outline-none">
+                                <option value="FULL" ${row.status === 'FULL' ? 'selected' : ''}>FULL</option>
+                                <option value="EMPTY" ${row.status === 'EMPTY' ? 'selected' : ''}>EMPTY</option>
+                            </select>
+                        </td>
+                        <td class="px-2 py-2">
+                            <select id="editType" class="bg-white border rounded p-1 text-xs outline-none">
+                                <option value="DRY" ${row.type === 'DRY' ? 'selected' : ''}>DRY</option>
+                                <option value="RFR" ${row.type === 'RFR' ? 'selected' : ''}>RFR</option>
+                                <option value="OVD" ${row.type === 'OVD' || row.type === 'OVR' ? 'selected' : ''}>OVD</option>
+                            </select>
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editDocClearance" class="bg-white border rounded p-1 text-xs outline-none w-20" value="${row.documentType}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editStackTs" class="bg-white border rounded p-1 text-xs outline-none" value="${row.stackTs ? new Date(row.stackTs).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editGateOutTs" class="bg-white border rounded p-1 text-xs outline-none" value="${row.gateOutTs ? new Date(row.gateOutTs).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editLopName" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.lopName}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterILop" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterILop || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterILop" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterILop ? new Date(row.dateLetterILop).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterIILop" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterIILop || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterIILop" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterIILop ? new Date(row.dateLetterIILop).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterIIILop" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterIIILop || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterIIILop" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterIIILop ? new Date(row.dateLetterIIILop).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editConsigneeName" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.consigneeName}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterIConsignee" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterIConsignee || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterIConsignee" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterIConsignee ? new Date(row.dateLetterIConsignee).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterIIConsignee" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterIIConsignee || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterIIConsignee" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterIIConsignee ? new Date(row.dateLetterIIConsignee).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="text" id="editNumLetterIIIConsignee" class="bg-white border rounded p-1 text-xs outline-none w-32" value="${row.numLetterIIIConsignee || ''}">
+                        </td>
+                        <td class="px-2 py-2">
+                            <input type="date" id="editDateLetterIIIConsignee" class="bg-white border rounded p-1 text-xs outline-none" value="${row.dateLetterIIIConsignee ? new Date(row.dateLetterIIIConsignee).toISOString().split('T')[0] : ''}">
+                        </td>
+                        <td class="px-4 py-2 font-bold text-tertiary">${row.dwellDays} Hari</td>
+                        <td class="px-4 py-2"><span class="px-2 py-1 rounded text-[10px] ${letterBadge}">${row.lastLetterLevel}</span></td>
+                        <td class="px-4 py-2 text-center flex items-center justify-center gap-2">
+                            <button onclick="saveInlineEditRow('${row.containerNo}', ${globalIndex})" class="p-1.5 bg-success-green hover:opacity-80 text-white rounded-lg transition-all" title="Simpan">
+                                <span class="material-symbols-outlined text-[16px]">check</span>
+                            </button>
+                            <button onclick="cancelInlineEditRow()" class="p-1.5 bg-outline hover:opacity-80 text-white rounded-lg transition-all" title="Batal">
+                                <span class="material-symbols-outlined text-[16px]">close</span>
+                            </button>
+                        </td>
+                    `;
+                } else {
+                    // Render default read-only row
+                    tr.innerHTML = `
+                        <td class="px-4 py-3 font-bold text-sm text-on-surface-variant">${row.no}</td>
+                        <td class="px-4 py-3 font-bold text-sm text-primary">${row.containerNo}</td>
+                        <td class="px-4 py-3 text-xs">${row.size}' HC</td>
+                        <td class="px-4 py-3 text-xs">${row.status}</td>
+                        <td class="px-4 py-3 text-xs">${row.type}</td>
+                        <td class="px-4 py-3 text-xs">${row.documentType}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.stackTs ? new Date(row.stackTs).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.gateOutTs ? new Date(row.gateOutTs).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs font-semibold">${row.lopName}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterILop && row.numLetterILop !== '-' ? row.numLetterILop : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterILop ? new Date(row.dateLetterILop).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterIILop && row.numLetterIILop !== '-' ? row.numLetterIILop : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterIILop ? new Date(row.dateLetterIILop).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterIIILop && row.numLetterIIILop !== '-' ? row.numLetterIIILop : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterIIILop ? new Date(row.dateLetterIIILop).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs max-w-[180px] truncate font-semibold" title="${row.consigneeName}">${row.consigneeName}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterIConsignee && row.numLetterIConsignee !== '-' ? row.numLetterIConsignee : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterIConsignee ? new Date(row.dateLetterIConsignee).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterIIConsignee && row.numLetterIIConsignee !== '-' ? row.numLetterIIConsignee : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterIIConsignee ? new Date(row.dateLetterIIConsignee).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-xs font-medium">${row.numLetterIIIConsignee && row.numLetterIIIConsignee !== '-' ? row.numLetterIIIConsignee : '-'}</td>
+                        <td class="px-4 py-3 text-xs whitespace-nowrap">${row.dateLetterIIIConsignee ? new Date(row.dateLetterIIIConsignee).toLocaleDateString('id-ID') : '-'}</td>
+                        <td class="px-4 py-3 text-sm font-bold text-tertiary">${row.dwellDays} Hari</td>
+                        <td class="px-4 py-3 text-xs"><span class="px-2 py-1 rounded text-[10px] ${letterBadge}">${row.lastLetterLevel}</span></td>
+                        <td class="px-4 py-3 text-center flex items-center justify-center gap-2">
+                            <button onclick="enableInlineEditRow(${globalIndex})" class="p-1.5 hover:bg-primary-container/10 text-primary rounded-lg transition-all" title="Edit Baris">
+                                <span class="material-symbols-outlined text-[16px]">edit</span>
+                            </button>
+                            <button onclick="openDeleteModal('${row.containerNo}')" class="p-1.5 hover:bg-error-container text-error rounded-lg transition-all" title="Hapus Kontainer">
+                                <span class="material-symbols-outlined text-[16px]">delete</span>
+                            </button>
+                        </td>
+                    `;
+                }
+                tbody.appendChild(tr);
+            });
+        }
+
+        function changePageSize(size) {
+            tablePageSize = parseInt(size, 10);
+            tablePage = 1;
+            renderDashboardTable();
+        }
+
+        function changePage(dir) {
+            tablePage += dir;
+            renderDashboardTable();
+        }
+
+        // --- INLINE EDIT ACTION ---
+        function enableInlineEditRow(index) {
+            activeEditRowIndex = index;
+            renderDashboardTable();
+        }
+
+        function cancelInlineEditRow() {
+            activeEditRowIndex = null;
+            renderDashboardTable();
+        }
+
+        async function saveInlineEditRow(containerNo, globalIndex) {
+            const size = document.getElementById('editSize').value;
+            const status = document.getElementById('editStatus').value;
+            const type = document.getElementById('editType').value;
+            const doc = document.getElementById('editDocClearance').value;
+            const stack = document.getElementById('editStackTs').value;
+            const gate = document.getElementById('editGateOutTs').value;
+            const lop = document.getElementById('editLopName').value;
+            const numLetterILop = document.getElementById('editNumLetterILop').value;
+            const dateLetterILop = document.getElementById('editDateLetterILop').value;
+            const numLetterIILop = document.getElementById('editNumLetterIILop').value;
+            const dateLetterIILop = document.getElementById('editDateLetterIILop').value;
+            const numLetterIIILop = document.getElementById('editNumLetterIIILop').value;
+            const dateLetterIIILop = document.getElementById('editDateLetterIIILop').value;
+            const cons = document.getElementById('editConsigneeName').value;
+            const numLetterIConsignee = document.getElementById('editNumLetterIConsignee').value;
+            const dateLetterIConsignee = document.getElementById('editDateLetterIConsignee').value;
+            const numLetterIIConsignee = document.getElementById('editNumLetterIIConsignee').value;
+            const dateLetterIIConsignee = document.getElementById('editDateLetterIIConsignee').value;
+            const numLetterIIIConsignee = document.getElementById('editNumLetterIIIConsignee').value;
+            const dateLetterIIIConsignee = document.getElementById('editDateLetterIIIConsignee').value;
+
+            showLoading(true, 'Sedang memperbarui data kontainer...');
+
+            try {
+                const response = await fetch(`/api/dashboard-data/${containerNo}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        size, status, type,
+                        documentType: doc,
+                        stackTs: stack,
+                        gateOutTs: gate,
+                        lopName: lop,
+                        numLetterILop, dateLetterILop,
+                        numLetterIILop, dateLetterIILop,
+                        numLetterIIILop, dateLetterIIILop,
+                        consigneeName: cons,
+                        numLetterIConsignee, dateLetterIConsignee,
+                        numLetterIIConsignee, dateLetterIIConsignee,
+                        numLetterIIIConsignee, dateLetterIIIConsignee
+                    })
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    // Update dataset locally
+                    const datasetIdx = originalDashboardData.findIndex(d => d.containerNo === containerNo);
+                    if (datasetIdx !== -1) {
+                        originalDashboardData[datasetIdx] = result.record;
+                    }
+
+                    activeEditRowIndex = null;
+                    applyFilters(); // Recalculate KPIs and re-render plots
+                    showToast(`Kontainer ${containerNo} berhasil diperbarui!`, 'success');
+                } else {
+                    throw new Error(result.message || 'Gagal menyimpan perubahan.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // --- DELETE CONTAINER ROW ACTION ---
+        function openDeleteModal(containerNo) {
+            deleteTargetContainerNo = containerNo;
+            document.getElementById('deleteTargetNo').innerText = containerNo;
+
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+            document.getElementById('deleteModal').classList.remove('flex');
+            deleteTargetContainerNo = null;
+        }
+
+        async function confirmDeleteRow() {
+            if (!deleteTargetContainerNo) return;
+            closeDeleteModal();
+            showLoading(true, `Menghapus data kontainer ${deleteTargetContainerNo}...`);
+
+            try {
+                const response = await fetch(`/api/dashboard-data/${deleteTargetContainerNo}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    // Remove locally
+                    originalDashboardData = originalDashboardData.filter(d => d.containerNo !== deleteTargetContainerNo);
+                    applyFilters();
+                    showToast(`Kontainer ${deleteTargetContainerNo} berhasil dihapus dari sistem.`, 'success');
+                } else {
+                    throw new Error(result.message || 'Gagal menghapus data.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // --- ADD CONTAINER RECORD ACTION ---
+        function openAddContainerModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Prefill date fields with current datetime
+            const now = new Date();
+            const nowIso = now.toISOString().slice(0, 16);
+
+            const form = document.getElementById('addForm');
+            form.stackTs.value = nowIso;
+            form.gateOutTs.value = nowIso;
+        }
+
+        function closeAddContainerModal() {
+            document.getElementById('addModal').classList.add('hidden');
+            document.getElementById('addModal').classList.remove('flex');
+            document.getElementById('addForm').reset();
+        }
+
+        async function submitAddContainer(event) {
+            event.preventDefault();
+            const form = document.getElementById('addForm');
+            const data = {
+                containerNo: form.containerNo.value,
+                size: form.size.value,
+                status: form.status.value,
+                type: form.type.value,
+                documentType: form.documentType.value,
+                lopName: form.lopName.value,
+                consigneeName: form.consigneeName.value,
+                stackTs: form.stackTs.value,
+                gateOutTs: form.gateOutTs.value,
+                numLetterILop: form.numLetterILop.value,
+                dateLetterILop: form.dateLetterILop.value,
+                numLetterIILop: form.numLetterIILop.value,
+                dateLetterIILop: form.dateLetterIILop.value,
+                numLetterIIILop: form.numLetterIIILop.value,
+                dateLetterIIILop: form.dateLetterIIILop.value,
+                numLetterIConsignee: form.numLetterIConsignee.value,
+                dateLetterIConsignee: form.dateLetterIConsignee.value,
+                numLetterIIConsignee: form.numLetterIIConsignee.value,
+                dateLetterIIConsignee: form.dateLetterIIConsignee.value,
+                numLetterIIIConsignee: form.numLetterIIIConsignee.value,
+                dateLetterIIIConsignee: form.dateLetterIIIConsignee.value
+            };
+
+            showLoading(true, 'Menyimpan kontainer baru...');
+
+            try {
+                const response = await fetch('/api/dashboard-data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    originalDashboardData.unshift(result.record); // prepends new container
+                    closeAddContainerModal();
+                    applyFilters();
+                    showToast(result.message, 'success');
+                } else {
+                    throw new Error(result.message || 'Gagal menyimpan kontainer baru.');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // --- CLIENT-SIDE FILTERED EXCEL EXPORT ---
+        function exportFilteredToExcel() {
+            if (filteredDashboardData.length === 0) {
+                showToast('Tidak ada data terfilter untuk di-export.', 'warning');
+                return;
+            }
+
+            showLoading(true, 'Sedang menyiapkan unduhan Excel...');
+            setTimeout(() => {
+                try {
+                    const exportData = filteredDashboardData.map(d => ({
+                        'No': d.no,
+                        'Container No': d.containerNo,
+                        'Size': d.size,
+                        'Status': d.status,
+                        'Type': d.type,
+                        'Document Type': d.documentType,
+                        'Stack Ts': d.stackTs ? new Date(d.stackTs).toLocaleDateString('id-ID') : '-',
+                        'Gate Out Ts': d.gateOutTs ? new Date(d.gateOutTs).toLocaleDateString('id-ID') : '-',
+                        'LOP Name': d.lopName,
+                        'Number Letter I LOP': d.numLetterILop && d.numLetterILop !== '-' ? d.numLetterILop : '',
+                        'Date Letter I LOP': d.dateLetterILop ? new Date(d.dateLetterILop).toLocaleDateString('id-ID') : '',
+                        'Number Letter II LOP': d.numLetterIILop && d.numLetterIILop !== '-' ? d.numLetterIILop : '',
+                        'Date Letter II LOP': d.dateLetterIILop ? new Date(d.dateLetterIILop).toLocaleDateString('id-ID') : '',
+                        'Number Letter III LOP': d.numLetterIIILop && d.numLetterIIILop !== '-' ? d.numLetterIIILop : '',
+                        'Date Letter III LOP': d.dateLetterIIILop ? new Date(d.dateLetterIIILop).toLocaleDateString('id-ID') : '',
+                        'Consignee Name': d.consigneeName,
+                        'Number Letter I Consignee': d.numLetterIConsignee && d.numLetterIConsignee !== '-' ? d.numLetterIConsignee : '',
+                        'Date Letter I Consignee': d.dateLetterIConsignee ? new Date(d.dateLetterIConsignee).toLocaleDateString('id-ID') : '',
+                        'Number Letter II Consignee': d.numLetterIIConsignee && d.numLetterIIConsignee !== '-' ? d.numLetterIIConsignee : '',
+                        'Date Letter II Consignee': d.dateLetterIIConsignee ? new Date(d.dateLetterIIConsignee).toLocaleDateString('id-ID') : '',
+                        'Number Letter III Consignee': d.numLetterIIIConsignee && d.numLetterIIIConsignee !== '-' ? d.numLetterIIIConsignee : '',
+                        'Date Letter III Consignee': d.dateLetterIIIConsignee ? new Date(d.dateLetterIIIConsignee).toLocaleDateString('id-ID') : '',
+                        'Dwell Days': d.dwellDays,
+                        'Level Surat Terakhir': d.lastLetterLevel
+                    }));
+
+                    const ws = XLSX.utils.json_to_sheet(exportData);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, 'Realisasi Filtered');
+
+                    XLSX.writeFile(wb, `Realisasi_GateOut_Filtered_${new Date().toISOString().split('T')[0]}.xlsx`);
+                    showToast('Excel filtered berhasil terunduh!', 'success');
+                } catch (err) {
+                    showToast('Gagal export excel: ' + err.message, 'error');
+                } finally {
+                    showLoading(false);
+                }
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
